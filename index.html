@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>PROJECT 11:11</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:black;
+    font-family:Consolas,monospace;
+    color:white;
+    cursor:pointer;
+}
+
+canvas{
+    position:fixed;
+    inset:0;
+}
+
+#container{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    padding:40px;
+}
+
+#content{
+    max-width:900px;
+    z-index:10;
+}
+
+h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:1.4rem;
+    line-height:1.8;
+}
+
+.hidden{
+    display:none;
+}
+
+.shake{
+    animation:shake .3s infinite;
+}
+
+@keyframes shake{
+
+    25%{
+        transform:translateX(-4px);
+    }
+
+    50%{
+        transform:translateX(4px);
+    }
+
+    75%{
+        transform:translateY(-4px);
+    }
+
+}
+
+#final{
+
+    font-size:7rem;
+
+    opacity:0;
+
+    transform:scale(.1);
+
+    transition:all 2s;
+}
+
+.show{
+
+    opacity:1 !important;
+
+    transform:scale(1) !important;
+}
+
+.particle{
+
+    position:absolute;
+
+    font-size:30px;
+
+    pointer-events:none;
+
+    animation:explode 1.5s forwards;
+}
+
+@keyframes explode{
+
+    from{
+
+        transform:translate(0,0) scale(.2);
+
+        opacity:1;
+    }
+
+    to{
+
+        transform:
+        translate(
+            var(--x),
+            var(--y)
+        )
+
+        scale(2);
+
+        opacity:0;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div id="container">
+
+<div id="content">
+
+<h1 id="title">
+👆 Tap Anywhere
+</h1>
+
+<p id="text">
+Hey, Nang Khan Mon Mon.<br><br>
+
+This isn't just a webpage.<br>
+
+It's a little universe made only for you.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const title=
+document.getElementById("title");
+
+const text=
+document.getElementById("text");
+
+let stage=0;
+
+const scenes=[
+
+{
+title:"✨ Keep Tapping",
+text:"Stars are waking up..."
+},
+
+{
+title:"❤️ Keep Going",
+text:"Memories are loading..."
+},
+
+{
+title:"💻 Terminal Online",
+text:"Searching for favorite person..."
+},
+
+{
+title:"⚡ Match Found",
+text:"Name: Nang Khan Mon Mon"
+},
+
+{
+title:"💥 One Last Tap",
+text:"Preparing final message..."
+}
+
+];
+
+document.body.addEventListener(
+"click",
+nextScene
+);
+
+function nextScene(){
+
+createExplosion();
+
+if(stage<scenes.length){
+
+title.innerHTML=
+scenes[stage].title;
+
+text.innerHTML=
+scenes[stage].text;
+
+if(stage===3){
+
+document.body.classList.add(
+"shake"
+);
+
+}
+
+stage++;
+
+}
+
+else{
+
+showFinal();
+
+}
+
+}
+
+function showFinal(){
+
+document.body.classList.remove(
+"shake"
+);
+
+document.getElementById(
+"content"
+).innerHTML=
+
+`
+<div id="final">
+
+🍀
+
+<br>
+
+NANG KHAN MON MON
+
+<br>
+
+11:11
+
+<div style="font-size:2rem;margin-top:40px;">
+
+Out of 8 billion people...
+
+<br><br>
+
+My favorite person is still you.
+
+<br><br>
+
+Love = ∞
+
+</div>
+
+</div>
+`;
+
+setTimeout(()=>{
+
+document.getElementById(
+"final"
+).classList.add(
+"show"
+);
+
+},100);
+
+}
+
+function createExplosion(){
+
+for(let i=0;i<40;i++){
+
+const p=
+document.createElement("div");
+
+p.className="particle";
+
+p.innerHTML=
+["✨","❤️","💥","🍀"][
+Math.floor(
+Math.random()*4
+)
+];
+
+p.style.left=
+window.innerWidth/2+"px";
+
+p.style.top=
+window.innerHeight/2+"px";
+
+p.style.setProperty(
+"--x",
+(Math.random()*800-400)+"px"
+);
+
+p.style.setProperty(
+"--y",
+(Math.random()*800-400)+"px"
+);
+
+document.body.appendChild(p);
+
+setTimeout(()=>{
+
+p.remove();
+
+},1500);
+
+}
+
+}
+
+const canvas=
+document.getElementById("bg");
+
+const ctx=
+canvas.getContext("2d");
+
+canvas.width=
+window.innerWidth;
+
+canvas.height=
+window.innerHeight;
+
+const stars=[];
+
+for(let i=0;i<300;i++){
+
+stars.push({
+
+x:Math.random()*canvas.width,
+
+y:Math.random()*canvas.height,
+
+s:Math.random()*2+1
+
+});
+
+}
+
+function animate(){
+
+ctx.fillStyle="rgba(0,0,0,.25)";
+
+ctx.fillRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+
+stars.forEach(star=>{
+
+star.y+=star.s;
+
+if(star.y>canvas.height){
+
+star.y=0;
+
+}
+
+ctx.fillStyle="white";
+
+ctx.fillRect(
+
+star.x,
+
+star.y,
+
+star.s,
+
+star.s
+
+);
+
+});
+
+requestAnimationFrame(
+animate
+);
+
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
